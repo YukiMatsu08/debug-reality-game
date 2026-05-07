@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Debug Reality - UI Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ヘッダーを「仕事用UI」っぽく改造！ -->
+    <header id="game-header">
+        <div class="job-info">JOB_ID: #8492</div>
+        <div class="reward-status">報酬確定額: <span id="reward-amount">￥0</span></div>
+        <div class="counter">不具合報告: <span id="bug-count">0 / 3</span></div>
+    </header>
+
+    <!-- 【部屋1】メイン画面[cite: 6] -->
+    <main id="main-screen">
+        <div id="icon-grid"></div>
+    </main>
+
+    <!-- 【部屋2】カタログ画面 -->
+    <div id="catalog-screen" style="display: none;">
+        <h1 style="padding: 20px;">アイテムカタログ</h1>
+        <p style="padding: 0 20px;">ここに全アイテムの解説が出るよ！</p>
+    </div>
+
+    <!-- 【部屋3】仕様書画面[cite: 6] -->
+    <div id="manual-screen" style="display: none;">
+        <h1 style="padding: 20px;">ゲーム仕様書</h1>
+        <div id="manual-content" style="padding: 0 20px;"></div>
+    </div>
+
+
+    <!-- フッター：ナビメニューとデバッグスイッチをここにまとめる -->
+    <footer id="ui-container">
+        <!-- 1段目：メインメニュー[cite: 6] -->
+        <nav id="sub-menu">
+            <button class="nav-btn">カタログ</button>
+            <button class="nav-btn active">メイン</button>
+            <button id="spec-btn" class="nav-btn">仕様書</button>
+        </nav>
+
+        <!-- 2段目：デバッグコントロール（新設！） -->
+        <div id="debug-controls">
+            <button id="btn-normal" class="debug-btn active">◀ NORMAL MODE</button>
+            <button id="btn-debug" class="debug-btn">DEBUG MODE ▶</button>
+        </div>
+    </footer>
+
+    <script src="masterData.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

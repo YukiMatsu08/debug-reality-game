@@ -1,0 +1,94 @@
+body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* アイコンを並べる棚（グリッド）[cite: 1] */
+#icon-grid {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4列[cite: 1] */
+    grid-template-rows: repeat(6, 1fr);    /* 6行[cite: 1] */
+    gap: 10px;
+    padding: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* アイコン1個分の枠[cite: 1] */
+.icon-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 11px;
+}
+
+.icon-image {
+    max-width: 50px;
+    max-height: 50px;
+    margin-bottom: 5px;
+    filter: invert(1); /* 白黒反転させてアイコンっぽくする[cite: 1] */
+}
+
+/* ウィジェット用の横長設定[cite: 1] */
+.type-widget {
+    grid-column: span 4; /* 1行ぶち抜き[cite: 3] */
+}
+
+/* フッター全体を画面下に固定 */
+#ui-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(34, 34, 34, 0.9); /* 少し透けさせるとおしゃれ！ */
+    padding: 10px 0 20px 0; /* 下に少し余裕を持たせる */
+    display: flex;
+    flex-direction: column; /* 1段目と2段目を縦に並べる[cite: 1] */
+    align-items: center;    /* 中央寄せ[cite: 1] */
+    gap: 10px;              /* 段の間の隙間[cite: 1] */
+    border-top: 1px solid #444;
+}
+
+/* メインメニューの横並び[cite: 1] */
+#sub-menu, #debug-controls {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 400px; /* 広がりすぎないように制限[cite: 1] */
+}
+
+.nav-btn, .debug-btn {
+    flex: 1;
+    padding: 12px 5px;
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nav-btn.active, .debug-btn.active {
+    color: #fff;
+    font-weight: bold;
+    border-bottom: 2px solid #fff; /* どこを押しているか分かりやすく！[cite: 1] */
+}
+
+/* デバッグボタン専用のスタイル */
+.debug-btn {
+    font-size: 11px;
+    color: #888;
+}
+
+#btn-debug.active {
+    color: #ff4444;
+    border-bottom-color: #ff4444;
+}
